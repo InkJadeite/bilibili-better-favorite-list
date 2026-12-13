@@ -3,204 +3,322 @@
 @namespace      USO Archive
 @author         xdcedar
 @description    `更好看更好用的Bilibili收藏夹`
-@version        20220522.13.10
-@license        NO-REDISTRIBUTION
+@version        20261214
+@license        CC BY-NC-SA-4.0
 @preprocessor   uso
 ==/UserStyle== */
-@-moz-document regexp("https://space.bilibili.com/\\d+/favlist.*") {
-  /* ====== 用户收藏页面侧边栏 ====== */
-  /* 收藏夹sidenav扩展为全长 */
-  #page-fav .fav-sidenav {
-    width: 100%;
-  }
+@-moz-document regexp("https://space.bilibili.com/\\d+/favlist.*")
+{
+	/* ====== 用户收藏页面侧边栏 ====== */
+	/* 收藏夹sidenav扩展为全长 */
+	#page-fav .fav-sidenav
+	{
+		width: 100%;
+	}
 
-  /* 收藏夹列表容器 我的创建 */
-  #page-fav .fav-sidenav .fav-list-container#fav-createdList-container {
-    max-height: 300px;
-  }
+	/* 收藏夹列表容器 我的创建 */
+	#page-fav .fav-sidenav .fav-list-container#fav-createdList-container
+	{
+		max-height: 300px;
+	}
 
-  /* 收藏夹列表容器 我的收藏和订阅. 这一栏要特意设置得矮一点, 保证列表可以滚动. 因为只有滚动滚轮才会加载以前的订阅. */
-  #page-fav .fav-sidenav .fav-list-container#fav-list-container {
-    max-height: 162px;
-  }
+	/* 收藏夹列表容器 我的收藏和订阅. 这一栏要特意设置得矮一点, 保证列表可以滚动. 因为只有滚动滚轮才会加载以前的订阅. */
+	#page-fav .fav-sidenav .fav-list-container#fav-list-container
+	{
+		max-height: 162px;
+	}
 
-  /* 收藏夹列表. grid布局. 右侧留出15px给滚动条 */
-  #page-fav .fav-list {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    justify-content: stretch;
-    margin-right: 15px;
-  }
-  /* 默认收藏夹不在 .fav-list 中, 宽度要单独调整以与 .fav-list>li 保持统一
+	/* 收藏夹列表. grid布局. 右侧留出15px给滚动条 */
+	#page-fav .fav-list
+	{
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		justify-content: stretch;
+		margin-right: 15px;
+	}
+	/* 默认收藏夹不在 .fav-list 中, 宽度要单独调整以与 .fav-list>li 保持统一
    计算方式是: (全长100% - 在.fav-list右侧有15px的margin留给了滚动条) / 4列的收藏夹布局 - 20px的padding
    然后化简. */
-  #page-fav .fav-list-container > .fav-item {
-    width: calc(25% - 15px / 4 - 20px);
-  }
+	#page-fav .fav-list-container > .fav-item
+	{
+		width: calc(25% - 15px / 4 - 20px);
+	}
 
-  /* 收藏夹项目. 内部是flex布局 */
-  #page-fav .fav-item {
-    display: flex;
-    align-items: center;
-  }
+	/* 收藏夹项目. 内部是flex布局 */
+	#page-fav .fav-item
+	{
+		display: flex;
+		align-items: center;
+	}
 
-  /* 收藏夹文字宽和高. 只涉及视频收藏夹(.fav-container), 不涉及专项收藏夹(即话题收藏夹 专栏收藏夹etc)(.playlist-container)
+	/* 收藏夹文字宽和高. 只涉及视频收藏夹(.fav-container), 不涉及专项收藏夹(即话题收藏夹 专栏收藏夹etc)(.playlist-container)
    原本采用 calc 确定长度 width: calc(100% - 10px - 32px - 32px);
    计算方法为: 全长100% - B站设置的marin-right:10px - 收藏视频数.num的宽度32px - 菜单项.be-dropdown的宽度32px,
    现在改为 flex-grow: 1 自动填满多余空间 */
-  #page-fav .fav-container .text {
-    line-height: 35px;
-    flex-grow: 1;
-  }
-  /* 收藏夹的收藏视频数. 宽度改为不固定, 配合上面的 flex-grow 可以留出更多空间显示收藏夹的名字 */
-  #page-fav .fav-sidenav .num {
-    width: auto;
-    margin-right: 5px;
-  }
+	#page-fav .fav-container .text
+	{
+		line-height: 35px;
+		flex-grow: 1;
+	}
+	/* 收藏夹的收藏视频数. 宽度改为不固定, 配合上面的 flex-grow 可以留出更多空间显示收藏夹的名字 */
+	#page-fav .fav-sidenav .num
+	{
+		width: auto;
+		margin-right: 5px;
+	}
 
-  /* 鼠标在收藏夹上悬浮时, 收藏夹显示的视频收藏数保持显示 */
-  #page-fav .col-full.master .fav-container .fav-item:hover .num {
-    display: inline-block;
-  }
+	/* 鼠标在收藏夹上悬浮时, 收藏夹显示的视频收藏数保持显示 */
+	#page-fav .col-full.master .fav-container .fav-item:hover .num
+	{
+		display: inline-block;
+	}
 }
-@-moz-document regexp("https://space.bilibili.com/\\d+/favlist.*") {
-  /* ====== 用户收藏页面内容区 通用 ====== */
-  /* 视频收藏夹(favlist) 话题收藏夹(topic) 专栏收藏夹(articles) 相簿收藏夹(albumfav) 课程收藏夹(pugvfav)的布局均不一样.
+@-moz-document regexp("https://space.bilibili.com/\\d+/favlist.*")
+{
+	/* ====== 用户收藏页面内容区 通用 ====== */
+	/* 视频收藏夹(favlist) 话题收藏夹(topic) 专栏收藏夹(articles) 相簿收藏夹(albumfav) 课程收藏夹(pugvfav)的布局均不一样.
    目前只能根据URL针对性做适配. 视频收藏夹的fid是数字, 而其他收藏夹不是. */
-  /* 收藏内容区域. 设置宽度, 设置border-top以分割收藏夹列表 */
-  #page-fav .fav-main {
-    width: 100%;
-    border-top: 10px solid #eee;
-    /* border-top: 10px solid rgba(196, 229, 255, 0.4); */
-  }
+	/* 收藏内容区域. 设置宽度, 设置border-top以分割收藏夹列表 */
+	#page-fav .fav-main
+	{
+		width: 100%;
+		border-top: 10px solid #eee;
+		/* border-top: 10px solid rgba(196, 229, 255, 0.4); */
+	}
 }
 @-moz-document regexp("https://space.bilibili.com/\\d+/favlist"),
-regexp("https://space.bilibili.com/\\d+/favlist\\?fid=\\d+.*") {
-  /* ====== 用户收藏页面内容区 视频收藏夹 ====== */
-  /* 视频列表. grid布局 */
-  #page-fav .fav-main .fav-video-list {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    row-gap: 20px;
-  }
-  /* 视频列表项. 记得去掉奇葩的第五个视频无margin-right的设置, 底部的20px的margin也去掉 交给row-gap实现 */
-  #page-fav .fav-main .small-item,
-  #page-fav .fav-main .small-item:nth-child(5n) {
-    margin: 0px 5px;
-    justify-self: center;
-  }
+regexp("https://space.bilibili.com/\\d+/favlist\\?fid=\\d+.*")
+{
+	/* ====== 用户收藏页面内容区 视频收藏夹 ====== */
+	/* 视频列表. grid布局 */
+	#page-fav .fav-main .fav-video-list
+	{
+		display: grid;
+		grid-template-columns: repeat(5, minmax(0, 1fr));
+		row-gap: 20px;
+	}
+	/* 视频列表项. 记得去掉奇葩的第五个视频无margin-right的设置, 底部的20px的margin也去掉 交给row-gap实现 */
+	#page-fav .fav-main .small-item,
+	#page-fav .fav-main .small-item:nth-child(5n)
+	{
+		margin: 0px 5px;
+		justify-self: center;
+	}
 }
-@-moz-document regexp("https://space.bilibili.com/\\d+/favlist\\?fid=topic") {
-  /* ====== 用户收藏页面内容区 话题收藏夹 ====== */
-  /* 话题列表. grid布局 */
-  #page-fav .fav-main .fav-video-list {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    row-gap: 20px;
-  }
-  /* 话题列表项. 去掉margin */
-  #page-fav .fav-main .fav-video-list.topic-list .large-item {
-    margin: 0px;
-    justify-self: center;
-  }
+@-moz-document regexp("https://space.bilibili.com/\\d+/favlist\\?fid=topic")
+{
+	/* ====== 用户收藏页面内容区 话题收藏夹 ====== */
+	/* 话题列表. grid布局 */
+	#page-fav .fav-main .fav-video-list
+	{
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		row-gap: 20px;
+		/* 话题列表项. 去掉margin */
+		.large-item
+		{
+			margin: 0px;
+			justify-self: center;
+		}
+	}
 }
-@-moz-document regexp("https://space.bilibili.com/\\d+/favlist\\?fid=pugvfav") {
-  /* ====== 用户收藏页面内容区 课程收藏夹 ====== */
-  /* 课程列表. grid布局 */
-  #page-fav .fav-main .fav-pugv-list {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    row-gap: 20px;
-  }
-  /* 课程列表项. 去掉margin */
-  #page-fav .fav-main .fav-content .fav-pugv-list .pugv-item {
-    margin: 0px;
-    justify-self: center;
-  }
+@-moz-document regexp("https://space.bilibili.com/\\d+/favlist\\?fid=pugvfav")
+{
+	/* ====== 用户收藏页面内容区 课程收藏夹 ====== */
+	/* 课程列表. grid布局 */
+	#page-fav .fav-main .fav-pugv-list
+	{
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		row-gap: 20px;
+		/* 课程列表项. 去掉margin */
+		.pugv-item
+		{
+			margin: 0px;
+			justify-self: center;
+		}
+	}
 }
-@-moz-document url-prefix("https://www.bilibili.com/video/"), 
-    url-prefix("https://www.bilibili.com/list/watchlater"), /* 稍后再看 */
-    url-prefix("https://www.bilibili.com/festival/")/* 拜年祭、活动页面 */ {
-  /* ====== 视频收藏界面 ====== */
-  /* 收藏弹窗. 宽度拉宽指定长度(本想设置成可变长度的70vw, 但效果不太好) */
-  .collection-m,
-  .collection-m-exp,
-  .collection-wrappe {
-    width: 950px;
-  }
-  /* 收藏弹窗中收藏列表的高度 (暂时不改) */
-  /* .collection-m .content,
-  .collection-m-exp .content {
-      min-width: 300px;
-      max-width: 50vh;
-  } */
-  /* 收藏列表的container. 不需要设置最大高度 */
-  .collection-m .content .group-list,
-  .collection-m-exp .content .group-list,
-  .collection-wrapper  .content .group-list {
-    max-height: unset;
-  }
-  /* 收藏列表. 采用grid布局 */
-  .collection-m .content .group-list ul,
-  .collection-m-exp .content .group-list ul,
-  .collection-wrapper .content .group-list ul {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    row-gap: 2px;
-    justify-content: stretch;
-  }
-  /* 收藏夹列表项 */
-  .collection-m .content .group-list li,
-  .collection-m-exp .content .group-list li,
-  .collection-wrapper .content .group-list li {
-    height: 25px;
-    padding: 3px 10px;
-  }
+@-moz-document url-prefix("https://www.bilibili.com/video/"),
+regexp("https://www.bilibili.com/.+/video/.+"),
+url-prefix("https://www.bilibili.com/list/watchlater"),
+/* 稍后再看 */
+url-prefix("https://www.bilibili.com/festival/"),
+/* 拜年祭、活动页面 */
+url-prefix("https://www.bilibili.com/list/")/*播放列表*/
 
-  /* 收藏夹项目. 内部是flex布局 */
-  .collection-m .content .group-list li label,
-  .collection-m-exp .content .group-list li label,
-  .collection-wrapper .content .group-list li label{
-    display: flex;
-    align-items: center;
-  }
-  /* 勾选框. 右侧.fav-title的间距, 加上min-width才能防止标题过长时把它挤扁 */
-  .collection-m .content .group-list li input[type=checkbox] + i,
-  .collection-m-exp .content .group-list li input[type=checkbox] + i,
-  .collection-wrapper .content .group-list li input[type=checkbox] + i {
-    margin-right: 10px;
-    min-width: 20px;
-  }
-  /* 收藏夹标题最大长度, 其实它的最大长度是由其它元素动态决定的 设置了的效果反而更差 */
-  /* .collection-m-exp .content .group-list li .fav-title ,
-  .collection-m-exp .content .group-list li .fav-title {
-      max-width: 150px;
-  } */
-  /* 收藏夹的[私密]tag. 防止它在标题过长时被挤扁换行 */
-  .collection-m .content .group-list li label .personal,
-  .collection-m-exp .content .group-list li label .personal,
-  .collection-wrapper .content .group-list li label .personal {
-    white-space: nowrap;
-  }
-  /* 收藏夹的已收藏数量. 用 margin-left: auto 让其自动居右侧 */
-  .collection-m .content .group-list li label .count,
-  .collection-m-exp .content .group-list li label .count,
-  .collection-wrapper .content .group-list li label .count {
-    margin-left: auto;
-  }
+{
+	/* ====== 视频收藏界面 ====== */
+	/* 收藏弹窗. 宽度拉宽指定长度(本想设置成可变长度的70vw, 但效果不太好) */
+	.collection-m,
+	.collection-m-exp,
+	.collection-wrapper
+	{
+		width: 950px;
 
-  /* 确定按钮 */
-  .collection-m .bottom .btn,
-  .collection-m-exp .bottom .btn,
-  .collection-wrapper .bottom .btn {
-    position: absolute;
-    right: 40px;
-  }
-  /* 新建收藏夹的输入框 */
-  .collection-m .content .group-list .add-group,
-  .collection-m-exp .content .group-list .add-group,
-  .collection-wrapper .content .group-list .add-grou {
-    position: absolute;
-    bottom: 18px;
-  }
+		/* 收藏弹窗中收藏列表的高度 (暂时不改) */
+		/* .content,
+		{
+      		min-width: 300px;
+      		max-width: 50vh;
+		} */
+		.content
+		{
+			/* 收藏列表的container. 不需要设置最大高度 */
+			.group-list
+			{
+				max-height: unset;
+				/* 新建收藏夹的输入框 */
+				.add-group
+				{
+					position: absolute;
+					bottom: 18px;
+				}
+
+				/* 收藏列表. 采用grid布局 */
+				ul
+				{
+					display: grid;
+					grid-template-columns: repeat(3, minmax(0, 1fr));
+					row-gap: 2px;
+					justify-content: stretch;
+				}
+				/* 收藏夹列表项 */
+				li
+				{
+					height: 25px;
+					padding: 3px 10px;
+					/* 收藏夹项目. 内部是flex布局 */
+					label
+					{
+						display: flex;
+						align-items: center;
+						.fav-info
+						{
+							display: flex !important;
+							align-items: center;
+							flex: 1;
+							min-width: 0;
+							/* 防止 Flex 子项撑开父容器 */
+							overflow: hidden;
+						}
+						.fav-title
+						{
+							white-space: nowrap !important;
+							overflow: hidden !important;
+							text-overflow: ellipsis !important;
+						}
+					}
+					/* 勾选框. 右侧.fav-title的间距, 加上min-width才能防止标题过长时把它挤扁 */
+					input[type = checkbox] + i
+					{
+						margin-right: 10px;
+						min-width: 20px;
+					}
+					/* 黑暗模式颜色——你B终于改成val了 */
+					label.disable input[type = "checkbox"] + i,
+					label.disable input[type = "checkbox"]:hover + i {}
+					/* 收藏夹的[私密]tag. 防止它在标题过长时被挤扁换行 */
+					label
+					{
+						.personal
+						{
+							white-space: nowrap;
+						}
+						/* 收藏夹的已收藏数量. 用 margin-left: auto 让其自动居右侧 */
+						.count
+						{
+							flex-shrink: 0;
+							margin-left: auto;
+							padding-left: 8px;
+						}
+					}
+					/* 收藏夹标题最大长度, 其实它的最大长度是由其它元素动态决定的 设置了的效果反而更差 */
+					/* fav-title 
+					{
+ 		     			max-width: 150px;
+  					} */
+				}
+			}
+		}
+		/* 确定按钮 */
+		.bottom .btn
+		{
+			position: absolute;
+			right: 40px;
+		}
+	}
+}
+@-moz-document url-prefix("https://www.bilibili.com/watchlater/list"),
+url-prefix("https://www.bilibili.com/list/watchlater")
+{
+	/* ====== 新版 vui_dialog 弹窗 ====== */
+	/* 弹窗总宽度 */
+	.vui_dialog--content.fav-modify-modal-content
+	{
+		width: 950px !important;
+		padding: 24px 32px !important;
+	}
+
+	.fav-modify-modal-content
+	{
+		.modify-fav-item .vui_radio--label,
+		.modify-fav-item__info
+		{
+			min-width: 0;
+			/* 允许文字撑破时收缩 */
+		}
+		.modify-fav-item__title
+		{
+			white-space: nowrap !important;
+			overflow: hidden !important;
+			text-overflow: ellipsis !important;
+			/* 为啥文件夹图标会变小？总之感谢 Deepseek */
+			flex: 1;
+		}
+
+		.modify-fav-list
+		{
+			/* 列表网格布局 */
+			.vui_radio-group
+			{
+				display: grid;
+				grid-template-columns: repeat(3, minmax(0, 1fr));
+				column-gap: 16px;
+				row-gap: 6px;
+			}
+		}
+		/* 新建收藏夹按钮 */
+		.modify-fav-add
+		{
+			min-width: 200px;
+			/* 尝试放到 确定/取消 同一行 */
+			position: absolute;
+			bottom: 9px;
+			height: 34px !important;
+		}
+		/* 底部按钮 */
+		.vui_dialog--footer
+		{
+			justify-content: flex-end;
+		}
+		/* 列表项  */
+		.modify-fav-item
+		{
+			padding: 0 8px;
+			border-radius: 8px;
+		}
+		/*  Hover 效果 */
+		.modify-fav-item:hover,
+		.vui_radio--checked
+		{
+			background-color: rgba(255, 255, 255, 0.05) !important;
+		}
+
+		/* 视频数量靠右并淡化颜色 */
+		.modify-fav-item__count
+		{
+			margin-right: 16px;
+		}
+	}
 }
